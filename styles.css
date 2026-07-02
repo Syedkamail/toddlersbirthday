@@ -1,0 +1,1379 @@
+/* ============================================================
+   BIRTHDAY EXPERIENCE — STYLESHEET
+   ============================================================ */
+
+:root {
+  /* palette — soft dreamy pastels: blush, peach, cream, lavender */
+  --bg-pink-light: #fef4f8;
+  --bg-pink: #fbe9f1;
+  --bg-peach: #fbe8d8;
+  --bg-lavender: #f4eefa;
+  --bg-cream: #fdf3ea;
+
+  --blob-blush: #f9c9dd;
+  --blob-peach: #fbd6b3;
+  --blob-lavender: #d9c7f0;
+  --blob-cream: #fff3e2;
+  --blob-white: #ffffff;
+
+  --ink: #3a2f4d;
+  --ink-soft: #5c4f73;
+  --plum: #4a3a63;
+
+  --pink-500: #e8689a;
+  --pink-600: #d94f86;
+  --pink-300: #f6b6cd;
+  --pink-200: #fbd3e1;
+
+  --peach-400: #f0a87f;
+  --peach-300: #f5c7a3;
+  --peach-200: #fadfc4;
+
+  --purple-500: #8b6fc7;
+  --purple-400: #a98fdb;
+
+  /* Card surfaces — frosted glass with a soft pink tint, like the
+     reference: translucent white, thin bright border, gentle inner glow */
+  --cream-card: #ffffff;
+  --cream-card-2: #fdf6fb;
+  --card-border: rgba(255, 255, 255, 0.7);
+  --card-shadow: 0 2px 10px rgba(150, 90, 130, 0.07),
+                 0 18px 40px -12px rgba(150, 90, 130, 0.22),
+                 0 34px 70px -28px rgba(150, 90, 130, 0.20),
+                 inset 0 1px 0 rgba(255, 255, 255, 0.8),
+                 inset 0 0 60px rgba(255, 235, 245, 0.35);
+
+  --shadow-soft: 0 20px 50px -20px rgba(120, 70, 110, 0.25);
+  --shadow-button: 0 10px 24px -8px rgba(217, 79, 134, 0.55);
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script: "Caveat", cursive;
+  --font-body: "Poppins", -apple-system, sans-serif;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(160deg, #fff7f9 0%, #fcecf3 32%, #f6ecf7 60%, #f0eafb 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ----------------------------------------------------------
+   AMBIENT BACKGROUND — soft, slow-floating pastel blobs that sit
+   fixed behind every screen. GSAP gently drifts + breathes their
+   opacity in script.js so the whole page feels alive without ever
+   being distracting.
+---------------------------------------------------------- */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform, opacity;
+}
+
+.ambient-blob--1 { width: 480px; height: 480px; top: -140px; left: -120px; background: var(--blob-blush); }
+.ambient-blob--2 { width: 420px; height: 420px; top: 10%; right: -160px; background: var(--blob-lavender); }
+.ambient-blob--3 { width: 520px; height: 520px; bottom: -200px; left: 8%; background: var(--blob-peach); }
+.ambient-blob--4 { width: 360px; height: 360px; bottom: -80px; right: 6%; background: var(--blob-cream); opacity: 0.65; }
+.ambient-blob--5 { width: 300px; height: 300px; top: 38%; left: 40%; background: var(--blob-white); opacity: 0.4; }
+
+@media (max-width: 640px) {
+  .ambient-blob--1, .ambient-blob--2, .ambient-blob--3 { width: 320px; height: 320px; }
+  .ambient-blob--4, .ambient-blob--5 { width: 240px; height: 240px; }
+}
+
+/* ============================================================
+   FALLING PARTICLES — petals & leaves drifting gently behind
+   all UI. z-index:1 keeps them above blobs (z:0) but below
+   every screen element (z:auto / z:2+). pointer-events:none
+   means they never block clicks no matter what.
+   ============================================================ */
+#particle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.falling-particle {
+  position: absolute;
+  top: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--pink-300);
+  color: var(--plum);
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+
+#track {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px 32px;
+  overflow-y: auto;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Per-step backgrounds are now transparent — the .ambient-bg blob
+   layer behind everything provides the dreamy gradient + motion,
+   matching the reference's soft floating wash. */
+#screen-0, #screen-1, #screen-2, #screen-3, #screen-4, #screen-5 {
+  background: transparent;
+}
+
+/* faint dot texture */
+.screen::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(120, 70, 110, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.screen > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Card + stage entrance animation */
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   BIRTHDAY WISH CARD (SCREEN 1)
+   Per-child staggering for every screen is now handled by the
+   generic cinematic reveal engine in script.js (see .reveal-item
+   rules below). The card container itself still gets a gentle
+   entrance via .hb-card / stepIn.
+   ============================================================ */
+
+.wish-stage {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+  gap: 28px;
+}
+
+/* The 'a little birthday wish' eyebrow normally carries its own
+   22px margin-bottom for use inside a card. Moved above the card
+   here, the wish-stage's 28px flex gap already provides spacing,
+   so this trims the total gap back down to ~20px instead of
+   stacking both. */
+.wish-eyebrow-above {
+  margin-bottom: -6px;
+}
+
+.hb-card {
+  opacity: 0;
+}
+
+/* ============================================================
+   CINEMATIC REVEAL ENGINE
+   These classes are now just *markers* — script.js uses GSAP
+   timelines to animate opacity/transform for every .reveal-item
+   and the outgoing .stage-leaving content, so no CSS transition
+   properties live here (avoids fighting GSAP's own tweens).
+   ============================================================ */
+
+.reveal-item {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* ============================================================
+   PROGRESS RAIL
+   ============================================================ */
+
+.progress-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 40;
+}
+
+.progress-rail .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(74, 58, 99, 0.18);
+  transition: background 0.4s var(--ease-soft), transform 0.4s var(--ease-soft), height 0.4s var(--ease-soft);
+  cursor: pointer;
+}
+
+.progress-rail .dot.is-active {
+  background: var(--pink-600);
+  height: 20px;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  .progress-rail { right: 10px; }
+}
+
+/* ============================================================
+   CARD — glassmorphism panel
+   ============================================================ */
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.72), rgba(255, 240, 248, 0.5));
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--card-border);
+  border-radius: 30px;
+  padding: 48px 42px;
+  box-shadow: var(--card-shadow);
+  text-align: center;
+  margin: 0 auto;
+}
+
+.card--letter {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.66), rgba(255, 240, 248, 0.46));
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  text-align: left;
+  padding-top: 50px;
+}
+
+.card--birthday-wish {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.76), rgba(255, 240, 248, 0.55));
+  padding: 38px 36px;
+}
+
+.card--mini-wish {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.76), rgba(255, 240, 248, 0.55));
+  padding: 38px 36px;
+}
+
+.envelope-stage {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  padding: 48px 42px;
+}
+
+/* Album + bouquet stages: no surrounding glass card — just the
+   bare layout, so the polaroid / wish-card pieces float directly
+   on the ambient background like in the reference. */
+.album-stage,
+.bouquet-stage {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  padding: 20px 6px;
+}
+
+/* Glass card entrance is handled by the GSAP reveal engine in
+   script.js (cards are included in each stage's reveal-item list). */
+
+/* ============================================================
+   CORNER FLOWERS — smaller
+   ============================================================ */
+
+.petal {
+  position: absolute;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(150, 90, 120, 0.18));
+  pointer-events: none;
+}
+
+.petal.small { width: 34px; height: 34px; }
+
+.petal--tl { top: -14px; left: -14px; transform: rotate(-8deg); }
+.petal--tr { top: -14px; right: -14px; transform: rotate(10deg); }
+.petal--br { bottom: -14px; right: -14px; transform: rotate(-6deg); }
+.petal--bl { bottom: -14px; left: -14px; transform: rotate(8deg); }
+
+.flower-corner {
+  position: absolute;
+  bottom: -12px;
+  right: 16px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(150, 90, 120, 0.18));
+  pointer-events: none;
+  transform: rotate(8deg);
+}
+
+.flower-corner--carousel-tl { top: -10px; left: -8px; bottom: auto; right: auto; transform: rotate(-10deg); width: 36px; height: 36px; }
+.flower-corner--carousel-br { bottom: -10px; right: -8px; transform: rotate(10deg); width: 36px; height: 36px; }
+
+/* ============================================================
+   MASCOT (sticker) RING
+   ============================================================ */
+
+.mascot-ring {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+
+.mascot-ring--small { margin-bottom: 18px; }
+
+.mascot-circle {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: var(--cream-card);
+  border: 3px solid var(--pink-200);
+  box-shadow: 0 10px 26px -10px rgba(224, 96, 140, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mascot-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mascot-float {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 30px;
+}
+
+.mascot-gif--free {
+  width: 112px;
+  height: 112px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 8px 18px rgba(224, 96, 140, 0.3));
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #c46b86; /* dusty rose, sampled directly from the reference eyebrow pill */
+  background: rgba(255,255,255,0.88);
+  padding: 9px 20px;
+  border-radius: 100px;
+  box-shadow: 0 4px 14px -6px rgba(224, 96, 140, 0.28);
+  margin-bottom: 22px;
+}
+
+.eyebrow--center {
+  display: inline-flex;
+  justify-content: center;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Heart.png used in eyebrows */
+.eyebrow-heart-img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 35px;
+  color: var(--plum);
+  margin-bottom: 22px;
+  letter-spacing: 0.005em;
+  line-height: 1.3;
+}
+
+.card-title--large {
+  font-size: 40px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.heart-outline {
+  color: var(--pink-500);
+  font-size: 0.85em;
+}
+
+.card-body {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.005em;
+  color: var(--ink-soft);
+  max-width: 420px;
+  margin: 0 auto 34px;
+}
+
+.letter-kicker {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink-500);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.letter-kicker .spark {
+  color: var(--peach-400);
+  font-size: 11px;
+  margin: 0 5px;
+}
+
+.letter-salutation {
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: 38px;
+  color: var(--plum);
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 22px;
+}
+
+.dash-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 26px;
+  max-width: 320px;
+}
+
+.dash-divider-line {
+  flex: 1;
+  height: 1px;
+  background-image: repeating-linear-gradient(90deg, var(--purple-400) 0 6px, transparent 6px 12px);
+  opacity: 0.5;
+}
+
+.letter-body p {
+  font-size: 16.5px;
+  font-weight: 300;
+  line-height: 1.95;
+  letter-spacing: 0.004em;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+
+.sign-off {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+
+.sign-off-heart {
+  color: var(--pink-500);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.sign-off-line {
+  flex: 1;
+  height: 1px;
+  background-image: repeating-linear-gradient(90deg, var(--purple-400) 0 6px, transparent 6px 12px);
+  opacity: 0.5;
+}
+
+.sign-off-text {
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--plum);
+  margin-bottom: 4px;
+}
+
+.sign-off-name {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pink-500);
+  margin-bottom: 0;
+}
+
+.stage-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 35px;
+  color: var(--plum);
+  text-align: center;
+  margin-bottom: 16px;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+}
+
+.stage-script {
+  font-family: var(--font-script);
+  font-weight: 600;
+  color: var(--pink-500);
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.stage-sub {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.spark-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.spark-divider .spark-line {
+  width: 68px;
+  height: 1px;
+  background-image: repeating-linear-gradient(90deg, var(--purple-400) 0 6px, transparent 6px 12px);
+  opacity: 0.5;
+}
+
+/* Shared centerpiece for both dashed dividers — sits on the same
+   visual baseline as the lines flanking it, flexbox-aligned. */
+.divider-heart {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.spark {
+  color: var(--peach-400);
+  font-size: 13px;
+}
+
+/* Letter outer wrapper (screen-5) */
+.letter-outer {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+}
+
+#restart-btn {
+  margin-top: 34px;
+}
+
+.letter-outer .eyebrow {
+  margin-bottom: 14px;
+}
+
+/* Mini card stage wrapper */
+.mini-card-stage {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+  gap: 28px;
+}
+
+/* ============================================================
+   BUTTONS — luxury pill system
+   Shared base (.btn-luxury, applied automatically by JS to every
+   .btn--pill / .btn--ghost) handles shape, sizing, shadow and the
+   hover/press motion. Each variant only swaps the surface look.
+   ============================================================ */
+
+.btn-luxury {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 52px;
+  padding: 0 34px;
+  border-radius: 999px;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  isolation: isolate;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  margin-top: 0;
+}
+
+/* glossy top highlight — a soft white sheen across the upper half,
+   like a premium app pill button */
+.btn-luxury::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px auto 1px;
+  height: 52%;
+  border-radius: 999px 999px 60% 60% / 999px 999px 100% 100%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-luxury > * { position: relative; z-index: 2; }
+
+.btn-luxury:hover {
+  transform: translateY(-3px) scale(1.03);
+  filter: brightness(1.06);
+}
+
+/* Pressed state — applied/removed by JS on pointerdown/up. Moves
+   down 2-3px and flattens the shadow for a real button-press feel. */
+.btn-luxury.is-pressed {
+  transform: translateY(2px) scale(0.98) !important;
+  filter: brightness(0.99) !important;
+  transition: transform 0.12s ease-out, filter 0.12s ease-out !important;
+}
+
+.btn-luxury.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.97);
+}
+
+/* Primary — glossy pastel pink gradient, darker bottom edge for depth */
+.btn--pill.btn-luxury {
+  background: linear-gradient(180deg, #f088ad 0%, var(--pink-500) 46%, var(--pink-600) 100%);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset,
+              0 -3px 6px rgba(170, 40, 90, 0.35) inset,
+              0 12px 26px -8px rgba(217, 79, 134, 0.55),
+              0 3px 8px rgba(217, 79, 134, 0.3);
+}
+
+.btn--pill.btn-luxury:hover {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset,
+              0 -3px 6px rgba(170, 40, 90, 0.32) inset,
+              0 18px 36px -8px rgba(217, 79, 134, 0.65),
+              0 5px 12px rgba(217, 79, 134, 0.35);
+}
+
+.btn--pill.btn-luxury.is-pressed {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset,
+              0 -2px 4px rgba(170, 40, 90, 0.3) inset,
+              0 4px 10px -4px rgba(217, 79, 134, 0.45) !important;
+}
+
+.btn-arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn--pill:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Secondary — soft pearled cream-pink gloss, quieter glow */
+.btn--ghost.btn-luxury {
+  background: linear-gradient(180deg, #ffffff 0%, #fff3f8 46%, var(--pink-200) 100%);
+  color: var(--pink-600);
+  height: 46px;
+  padding: 0 28px;
+  font-size: 12.5px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset,
+              0 -2px 5px rgba(217, 79, 134, 0.18) inset,
+              0 10px 22px -8px rgba(217, 79, 134, 0.3);
+  margin-top: 0;
+}
+
+.btn--ghost.btn-luxury:hover {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset,
+              0 -2px 5px rgba(217, 79, 134, 0.16) inset,
+              0 14px 28px -8px rgba(217, 79, 134, 0.4);
+}
+
+.restart-icon {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn--ghost:hover .restart-icon {
+  transform: rotate(-180deg);
+}
+
+/* ============================================================
+   ENVELOPE
+   ============================================================ */
+
+.envelope-stage {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 222px;
+  margin: 70px auto 30px;
+  perspective: 1200px;
+}
+
+.envelope-shadow {
+  position: absolute;
+  bottom: -16px;
+  left: 10%;
+  width: 80%;
+  height: 18px;
+  background: radial-gradient(ellipse at center, rgba(120, 70, 110, 0.28), transparent 75%);
+  border-radius: 50%;
+  transition: opacity 0.5s var(--ease-soft);
+  z-index: 0;
+}
+
+/* ------------------------------------------------------------
+   HIDDEN BOUQUET — a handful of flowers tucked behind the
+   envelope's pocket. They sit completely hidden (z-index below
+   the pocket back, opacity 0) until openEnvelope() in script.js
+   fires bloomBouquet(), which raises each flower above the
+   envelope and lets it rise into a loose bouquet shape. All
+   position/rotation/scale animation happens via GSAP inline
+   styles — this CSS only sets the resting/base look.
+   ------------------------------------------------------------ */
+.envelope-bouquet {
+  position: absolute;
+  left: 50%;
+  bottom: 40%;
+  width: 0;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bouquet-flower {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 10px 16px rgba(150, 90, 120, 0.28));
+  will-change: transform, opacity;
+}
+
+@media (max-width: 480px) {
+  .envelope-bouquet { bottom: 38%; }
+  .bouquet-flower { width: 46px; height: 46px; }
+}
+
+/* The back rectangle — this is the envelope "pocket" itself */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, #fbe2c4, #f3c896);
+  border: 2px solid #c89464;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+/* A little card peeking out of the pocket once the flap opens —
+   the small "letter sliding out" detail seen in the reference. */
+.envelope-letter-peek {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: 72%;
+  height: 58%;
+  background: #fffaf3;
+  border: 1px solid rgba(200, 148, 100, 0.4);
+  border-radius: 6px;
+  box-shadow: 0 6px 14px -6px rgba(120, 70, 110, 0.3);
+  transform: translate(-50%, 0) scale(0.94);
+  opacity: 0;
+  z-index: 3;
+  transition: transform 0.6s 0.25s var(--ease-smooth),
+              opacity 0.5s 0.25s var(--ease-soft);
+}
+
+.envelope.is-open .envelope-letter-peek {
+  transform: translate(-50%, -22%) scale(0.98);
+  opacity: 1;
+}
+
+/* Bottom triangle flap — sits under the side flaps, gives the
+   classic envelope "V" pocket look. clip-path strips a regular
+   border, so the outline is faked with a stacked drop-shadow. */
+.envelope-flap-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, #f6cfa0, #eebd8c);
+  clip-path: polygon(0 100%, 100% 100%, 50% 38%);
+  border-radius: 0 0 8px 8px;
+  z-index: 2;
+  filter:
+    drop-shadow(0 0 0 #c89464)
+    drop-shadow(1px 0 0 #c89464)
+    drop-shadow(-1px 0 0 #c89464)
+    drop-shadow(0 1px 0 #c89464)
+    drop-shadow(0 -1px 0 #c89464);
+}
+
+/* Left + right side triangle folds, meeting at the centre point */
+.envelope-flap-left,
+.envelope-flap-right {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(165deg, #fae0bc, #f3c896);
+  z-index: 2;
+}
+.envelope-flap-left {
+  left: 0;
+  clip-path: polygon(0 0, 50% 50%, 0 100%);
+  border-right: 1.5px solid rgba(180, 128, 80, 0.65);
+}
+.envelope-flap-right {
+  right: 0;
+  clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+  border-left: 1.5px solid rgba(180, 128, 80, 0.65);
+}
+
+/* Top flap — the back triangle (visible once the front flap opens) */
+.envelope-flap-back {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  background: linear-gradient(165deg, #f6cfa0, #efc090);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 8px 8px 0 0;
+  z-index: 0;
+  filter:
+    drop-shadow(0 0 0 #c89464)
+    drop-shadow(1px 0 0 #c89464)
+    drop-shadow(-1px 0 0 #c89464)
+    drop-shadow(0 1px 0 #c89464)
+    drop-shadow(0 -1px 0 #c89464);
+}
+
+/* Top flap — the front triangle, the part that swings open. This
+   is the only clickable control. clip-path strips a regular border,
+   so the outline is faked with a stacked drop-shadow instead. */
+.envelope-flap-front {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  background: linear-gradient(165deg, #fbe2c4, #f3c896);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 8px 8px 0 0;
+  z-index: 4;
+  transform-origin: top center;
+  transform: rotateX(0deg) translateZ(0);
+  transition: transform 0.75s var(--ease-smooth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backface-visibility: hidden;
+  filter:
+    drop-shadow(0 0 0 #c89464)
+    drop-shadow(1px 0 0 #c89464)
+    drop-shadow(-1px 0 0 #c89464)
+    drop-shadow(0 1px 0 #c89464)
+    drop-shadow(0 -1px 0 #c89464);
+}
+
+/* Seal sits dead-centre on the WHOLE envelope. It now lives as an
+   unclipped sibling layered above the flap (rather than nested
+   inside the flap's triangular clip-path, which was slicing off
+   its lower half), so the full circle always renders intact. */
+.envelope-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e0608c, #c23d6b 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px -4px rgba(120, 70, 110, 0.45),
+              inset 0 -3px 6px rgba(0,0,0,0.18),
+              inset 0 2px 3px rgba(255,255,255,0.25);
+  transition: transform 0.5s var(--ease-smooth), opacity 0.4s var(--ease-soft);
+  overflow: hidden;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.seal-stamp {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  pointer-events: none;
+  margin: auto;
+}
+
+.envelope-flap-front:hover + .envelope-seal {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Opened envelope — flap swings up and back */
+.envelope.is-open .envelope-flap-front {
+  transform: rotateX(165deg) translateZ(1px);
+  z-index: 0;
+  cursor: default;
+  pointer-events: none;
+}
+.envelope.is-open .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+}
+.envelope.is-open .envelope-shadow {
+  opacity: 0.5;
+}
+
+.tap-hint {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--pink-500);
+  text-transform: lowercase;
+  margin-bottom: 24px;
+  transition: opacity 0.4s var(--ease-soft), height 0.4s var(--ease-soft);
+}
+.tap-hint .spark { margin: 0 6px; }
+.tap-hint.is-hidden { opacity: 0; height: 0; margin: 0; overflow: hidden; }
+
+/* ============================================================
+   ALBUM / CAROUSEL
+   ============================================================ */
+
+.album-stage {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.carousel-arrow {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pink-600);
+  box-shadow: 0 8px 18px -8px rgba(120, 70, 110, 0.35);
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease-soft), background 0.25s var(--ease-soft);
+  z-index: 5;
+}
+.carousel-arrow:hover { transform: scale(1.08); background: var(--pink-200); }
+.carousel-arrow:active { transform: scale(0.94); }
+.carousel-arrow svg { width: 20px; height: 20px; }
+
+.stack-viewport {
+  position: relative;
+  width: 330px;
+  min-height: 430px;
+  margin: 6px 30px 14px;
+  overflow: visible;
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 76px;
+  height: 28px;
+  background: rgba(251, 211, 225, 0.75);
+  border: 1px solid rgba(224, 96, 140, 0.25);
+  z-index: 200;
+  pointer-events: none;
+}
+
+/* card-stack: a physical-feeling deck. Every card lives here at once,
+   absolutely positioned on top of one another; JS drives the fanned
+   depth (translate/scale/rotate/opacity) and the shuffle transitions
+   via GSAP, transform-only for buttery 60fps motion. */
+.card-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.stack-card.polaroid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 16px 22px;
+  box-shadow: 0 16px 34px -16px rgba(120, 70, 110, 0.4);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform-origin: 50% 88%;
+}
+
+.polaroid-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-pink);
+  margin-bottom: 16px;
+}
+
+.polaroid-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid figcaption { text-align: center; }
+
+.memory-index {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pink-500);
+  margin-bottom: 9px;
+}
+
+.polaroid figcaption p {
+  font-family: var(--font-script);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  padding: 0 4px;
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.c-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pink-300);
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.3s var(--ease-soft),
+              transform 0.3s var(--ease-soft),
+              width 0.3s var(--ease-soft);
+}
+.c-dot.is-active {
+  opacity: 1;
+  background: var(--pink-600);
+  width: 18px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   BOUQUET / WISH CARDS
+   ============================================================ */
+
+.bouquet-stage {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+}
+
+.bouquet-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wish-card {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(165deg, #fff, var(--bg-pink-light));
+  border-radius: 24px;
+  padding: 32px 30px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-smooth),
+              box-shadow 0.4s var(--ease-smooth),
+              padding 0.5s var(--ease-smooth);
+}
+
+.wish-card:not(.is-picked):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(120,70,110,0.08), 0 20px 40px -16px rgba(120, 70, 110, 0.32);
+}
+
+.wish-flower {
+  display: block;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 14px;
+  transition: transform 0.5s var(--ease-smooth),
+              opacity 0.4s var(--ease-soft),
+              margin 0.5s var(--ease-smooth),
+              height 0.5s var(--ease-smooth);
+}
+
+.wish-flower img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(150, 90, 120, 0.2));
+}
+
+.wish-pickme {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink-500);
+  transition: opacity 0.3s var(--ease-soft), height 0.3s var(--ease-soft);
+}
+
+.wish-revealed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.55s var(--ease-smooth),
+              opacity 0.45s var(--ease-soft) 0.05s,
+              margin 0.55s var(--ease-smooth);
+}
+
+.wish-label {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--peach-400);
+  margin-bottom: 14px;
+  white-space: nowrap;
+}
+.wish-label .spark { margin: 0 5px; color: var(--peach-400); }
+
+.wish-text {
+  font-family: var(--font-script);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 370px;
+}
+
+/* picked state */
+.wish-card.is-picked { cursor: default; padding-bottom: 32px; }
+.wish-card.is-picked .wish-flower {
+  transform: scale(0.5) translateY(-6px);
+  opacity: 0;
+  margin-bottom: 0;
+  height: 0;
+}
+.wish-card.is-picked .wish-pickme { opacity: 0; height: 0; margin: 0; }
+.wish-card.is-picked .wish-revealed {
+  max-height: 260px;
+  opacity: 1;
+  margin-top: 4px;
+}
+
+/* idle sway */
+.wish-card:not(.is-picked) .wish-flower {
+  animation: flowerSway 4.5s ease-in-out infinite;
+}
+.wish-card:nth-child(2):not(.is-picked) .wish-flower { animation-delay: 0.4s; }
+.wish-card:nth-child(3):not(.is-picked) .wish-flower { animation-delay: 0.8s; }
+
+@keyframes flowerSway {
+  0%, 100% { transform: rotate(-3deg) scale(1); }
+  50% { transform: rotate(3deg) scale(1.04); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .screen { padding: 24px 16px; }
+  .card,
+  .envelope-stage { padding: 32px 22px; }
+  .album-stage,
+  .bouquet-stage { padding: 16px 4px; }
+  .card-title { font-size: 28px; }
+  .card-title--large { font-size: 33px; }
+  .letter-salutation { font-size: 30px; }
+  .stage-title { font-size: 26px; }
+  .envelope { width: 270px; height: 198px; }
+  .stack-viewport { width: 260px; min-height: 350px; margin: 6px 24px 10px; }
+  .wish-card { padding: 26px 20px; }
+  .petal { width: 42px; height: 42px; }
+  .petal.small { width: 34px; height: 34px; }
+}
+
+@media (min-width: 640px) {
+  .card { padding: 40px 48px; }
+  .card--birthday-wish { padding: 40px 48px; }
+}
+
+@media (max-height: 700px) {
+  .screen { align-items: flex-start; padding-top: 24px; }
+}
+/* ============================================================
+   SPLITTYPE WORD ANIMATION — headings are split into .word spans
+   by SplitType in script.js; GSAP staggers them upward in. The
+   word itself must stay inline-block + hidden overflow so the
+   fade-up doesn't show the word sliding in from below the line.
+   ============================================================ */
+.split-heading .word {
+  display: inline-block;
+  will-change: opacity, transform;
+}

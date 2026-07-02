@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48x48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/split-type"></script>
+</head>
+<body>
+
+<!-- ambient floating pastel gradient layer -->
+<div class="ambient-bg" aria-hidden="true">
+  <span class="ambient-blob ambient-blob--1"></span>
+  <span class="ambient-blob ambient-blob--2"></span>
+  <span class="ambient-blob ambient-blob--3"></span>
+  <span class="ambient-blob ambient-blob--4"></span>
+  <span class="ambient-blob ambient-blob--5"></span>
+</div>
+
+<!-- falling petals & leaves — sits above blobs, behind all UI -->
+<div id="particle-layer" aria-hidden="true"></div>
+
+
+<main id="track">
+
+  <!-- ============ STEP 0 — ENVELOPE ============ -->
+  <section class="screen is-active" id="screen-0" data-index="0">
+    <div class="envelope-stage">
+
+      <span class="eyebrow eyebrow--center">
+        <img src="assets/heart.png" class="eyebrow-heart-img" alt="">
+        Something inside
+      </span>
+
+      <h2 class="stage-title">Open to see it</h2>
+      <!-- <p class="stage-script">happy birthday <span class="heart-outline">&#9825;</span></p> -->
+
+      <div class="mascot-float">
+        <img src="assets/sticker-kitty.gif" alt="" class="mascot-gif mascot-gif--free" id="mascot-kitty-env">
+      </div>
+
+      <div class="envelope" id="envelope">
+        <span class="envelope-shadow" aria-hidden="true"></span>
+
+        <div class="envelope-bouquet" id="envelope-bouquet" aria-hidden="true"></div>
+
+        <span class="envelope-back" aria-hidden="true"></span>
+        <span class="envelope-letter-peek" aria-hidden="true"></span>
+        <span class="envelope-flap-left" aria-hidden="true"></span>
+        <span class="envelope-flap-right" aria-hidden="true"></span>
+        <span class="envelope-flap-bottom" aria-hidden="true"></span>
+
+        <span class="envelope-flap-back" aria-hidden="true"></span>
+
+        <button class="envelope-flap-front" id="envelope-seal-btn" aria-label="Tap the seal to open"></button>
+
+        <span class="envelope-seal" aria-hidden="true">
+          <img src="assets/stamp.png" alt="" class="seal-stamp">
+        </span>
+      </div>
+
+      <p class="tap-hint" id="tap-hint"><span class="spark">&#10022;</span> tap the seal to open <span class="spark">&#10022;</span></p>
+    </div>
+  </section>
+
+  <!-- ============ STEP 1 — HAPPY BIRTHDAY WISH CARD ============ -->
+  <section class="screen" id="screen-1" data-index="1">
+    <div class="wish-stage">
+
+      <span class="eyebrow eyebrow--center hb-reveal wish-eyebrow-above">
+        <img src="assets/heart1.png" class="eyebrow-heart-img" alt="">
+        Story of a little Angel
+      </span>
+
+      <div class="card card--birthday-wish hb-card">
+        <img src="assets/daisy.png" class="petal petal--tl" alt="" aria-hidden="true">
+        <img src="assets/cherry-blossom.png" class="petal petal--tr" alt="" aria-hidden="true">
+
+        <div class="mascot-ring hb-reveal">
+          <div class="mascot-circle">
+            <img src="assets/reading.gif" alt="" class="mascot-gif" id="mascot-wave-hb">
+          </div>
+        </div>
+
+        <h2 class="card-title card-title--large hb-reveal">Story Time</h2>
+
+        <div class="spark-divider hb-reveal" aria-hidden="true">
+          <span class="spark-line"></span>
+          <img src="assets/heart1.png" class="divider-heart" alt="">
+          <span class="spark-line"></span>
+        </div>
+
+        <p class="card-body hb-reveal">
+          During the warm summer of 2006, in Model Town, Faisalabad, lived a beautiful couple, Syed Amjad Gillani and Syeda Tahira Naqvi. Together, they had built a lovely family with three wonderful children. Yet, there was one more chapter waiting to be written... they were expecting another little angel.
+
+          Or so they hoped.
+          Then came July 2nd.
+          At around 11:00 PM, Mrs. Amjad suddenly began feeling unwell. Something wasn't right.
+          It seemed like...
+          "She's coming."
+          But...
+          Who?
+        </p>
+        <p class="card-body hb-reveal">
+          Without wasting a single moment, Syed Amjad rushed his wife to Hilal-e-Ahmar Hospital.
+          And before we continue...
+          Let's take a moment to appreciate the dinosaur that lived millions of years ago, became fossil fuel, turned into petrol, and powered the car that got Syeda Tahira safely to the hospital...
+          Because...
+          "She's coming."
+          But who...?
+        </p>
+        <p class="card-body hb-reveal">
+          As soon as they arrived, the situation became more serious.
+          Mrs. Amjad was immediately taken into the Emergency Ward. The doctors examined her, quickly called in the nurses, and prepared the operation theatre.
+          Everything happened so fast.
+          You might be wondering...
+          Why all this rush?
+          That's a completely valid question.
+          Because...
+          "She's coming."
+          But... who?
+        </p>
+        <p class="card-body hb-reveal">
+          The surgeons began the operation.
+          Outside the surgery room stood Syed Amjad, waiting with a heavy heart. Every passing minute felt longer than the last. Silence filled the hallway, broken only by the distant sounds of the hospital.
+          After nearly 50 minutes, at 12:30am Jul 3rd the surgery room door slowly opened.
+          A nurse stepped outside.
+          She smiled.
+          And then she said...
+          "She has come."
+          ...
+          BUT WHO??
+        </p>
+        <p class="card-body hb-reveal">
+          Suddenly,
+          A tiny cry echoed through the hallway.
+          Everything changed in that single moment.
+          So...
+          Who was she?
+          Well...
+          You'll find out soon enough.
+          For now...
+          Let's leave this here...
+           and go through some of our beautiful memories first. ❤️
+        </p>
+
+      </div>
+
+      <button class="btn btn--pill hb-reveal hb-reveal--btn" data-next>
+        <span>see our album</span>
+        <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2 — OUR LITTLE ALBUM ============ -->
+  <section class="screen" id="screen-2" data-index="2">
+    <div class="album-stage">
+
+      <span class="eyebrow eyebrow--center">
+        <img src="assets/heart1.png" class="eyebrow-heart-img" alt="">
+        our album
+      </span>
+
+      <h2 class="stage-title">our little album</h2>
+      <p class="stage-sub">a few of my favourite moments with you <span class="heart-outline">&#9825;</span></p>
+
+      <div class="mascot-ring">
+        <div class="mascot-circle">
+          <img src="assets/memory.gif" alt="" class="mascot-gif" id="mascot-wave-album">
+        </div>
+      </div>
+
+      <div class="carousel">
+        <button class="carousel-arrow carousel-arrow--prev" id="carousel-prev" aria-label="Previous memory">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="stack-viewport">
+          <div class="polaroid-tape" aria-hidden="true"></div>
+          <div class="card-stack" id="card-stack">
+
+            <figure class="polaroid stack-card" data-slide="0">
+              <div class="polaroid-photo">
+                <img src="assets/memory2.png" alt="" loading="lazy">
+              </div>
+              <figcaption>
+                <span class="memory-index">memory 01 / 03</span>
+                <p>look how happy you are and that makes me happier &mdash; may we be like this forever.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="polaroid stack-card" data-slide="1">
+              <div class="polaroid-photo">
+                <img src="assets/memory3.png" alt="" loading="lazy">
+              </div>
+              <figcaption>
+                <span class="memory-index">memory 02 / 03</span>
+                <p>this picture is my weakness, if i ever get mad show me this picture and i'll be the softest</p>
+              </figcaption>
+            </figure>
+
+            <figure class="polaroid stack-card" data-slide="2">
+              <div class="polaroid-photo">
+                <img src="assets/Take.gif" alt="" loading="lazy">
+              </div>
+              <figcaption>
+                <span class="memory-index"></span>
+                <p>that's what i want to do to you &mdash; when i see the previous picture</p>
+              </figcaption>
+            </figure>
+
+            <figure class="polaroid stack-card" data-slide="3">
+              <div class="polaroid-photo">
+                <img src="assets/memory1.png" alt="" loading="lazy">
+              </div>
+              <figcaption>
+                <span class="memory-index">memory 03 / 03</span>
+                <p>will carry your bags like this &mdash; every time.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="polaroid stack-card" data-slide="4">
+              <div class="polaroid-photo">
+                <img src="assets/Love You Flower.gif" alt="" loading="lazy">
+              </div>
+              <figcaption>
+                <span class="memory-index"></span>
+                <p>all these flowers for my flower &mdash; cuz i didn't give one on mangni (apology emoji)</p>
+              </figcaption>
+            </figure>
+
+          </div>
+        </div>
+
+        <button class="carousel-arrow carousel-arrow--next" id="carousel-next" aria-label="Next memory">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="carousel-dots" id="carousel-dots">
+        <span class="c-dot is-active" data-go="0"></span>
+        <span class="c-dot" data-go="1"></span>
+        <span class="c-dot" data-go="2"></span>
+        <span class="c-dot" data-go="3"></span>
+        <span class="c-dot" data-go="4"></span>
+      </div>
+
+      <button class="btn btn--pill" data-next>
+        <span>Continue Story</span>
+        <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3 — MINI BIRTHDAY CARD (birthday wish) ============ -->
+  <section class="screen" id="screen-3" data-index="3">
+    <div class="mini-card-stage">
+      <div class="card card--mini-wish">
+
+        <img src="assets/daisy.png" class="petal petal--tl" alt="" aria-hidden="true">
+        <img src="assets/dahlia.png" class="petal petal--br" alt="" aria-hidden="true">
+
+        <div class="mascot-ring">
+          <div class="mascot-circle">
+            <img src="assets/celebration.gif" alt="" class="mascot-gif" id="mascot-kitty-mini">
+          </div>
+        </div>
+
+        <h2 class="card-title">happy birthday <span class="heart-outline">&#9825;</span></h2>
+
+        <p class="card-body">
+          To that crying little angel I was talking about, who came as rahmah for his family, who is peace to her parent’s heart, a supporter to her siblings, the reason of continuous blessings Allah is sending on her family, a blessing and gift to me from Allah, who has a major role in what I am today, who taught me a lot about islam and life, who is an inspiration to me and surely to many other, who I admire, who I look to when having a bad day, who is my peace in chaos, who is my comfort in difficulty, who I treat like a baby, my little princess, my toddler, my baby dino (ribbon emoji). Yes I’m talking about her The Umera Amjad who else It can be other than this wonderful and amazing woman. Happy birthday to you pyaray bachayyy!
+        </p>
+
+      </div>
+
+      <button class="btn btn--pill" data-next>
+        <span>pick a wish</span>
+        <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4 — THREE WISHES (bouquet) ============ -->
+  <section class="screen" id="screen-4" data-index="4">
+    <div class="bouquet-stage">
+
+      <span class="eyebrow eyebrow--center">
+        <img src="assets/heart1.png" class="eyebrow-heart-img" alt="">
+        three wishes
+      </span>
+
+      <h2 class="stage-title">a tiny bouquet of<br>birthday wishes</h2>
+      <p class="stage-sub">pick each flower &mdash; there&rsquo;s a little wish inside <span class="heart-outline">&#9825;</span></p>
+
+      <div class="bouquet-list" id="bouquet-list">
+
+        <button class="wish-card" data-wish="0">
+          <span class="wish-flower"><img src="assets/cherry-blossom.png" alt=""></span>
+          <span class="wish-pickme">pick me</span>
+          <span class="wish-revealed">
+            <span class="wish-label"><span class="spark">&#10022;</span> the way you laugh <span class="spark">&#10022;</span></span>
+            <span class="wish-text">your laugh is one of those sounds that just makes a room feel warmer. wishing you a year full of the kind of moments that bring it out again and again.</span>
+          </span>
+        </button>
+
+        <button class="wish-card" data-wish="1">
+          <span class="wish-flower"><img src="assets/mexican-aster.png" alt=""></span>
+          <span class="wish-pickme">pick me</span>
+          <span class="wish-revealed">
+            <span class="wish-label"><span class="spark">&#10022;</span> the way you show up <span class="spark">&#10022;</span></span>
+            <span class="wish-text">you remember the small things &mdash; the worry from a Tuesday, the random text on a hard day. it always feels like being seen, not just heard. wishing you the same softness back this year.</span>
+          </span>
+        </button>
+
+        <button class="wish-card" data-wish="2">
+          <span class="wish-flower"><img src="assets/dahlia.png" alt=""></span>
+          <span class="wish-pickme">pick me</span>
+          <span class="wish-revealed">
+            <span class="wish-label"><span class="spark">&#10022;</span> the way you love <span class="spark">&#10022;</span></span>
+            <span class="wish-text">quietly, steadily, without needing credit for it. i hope this year loves you back twice as hard.</span>
+          </span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 5 — THE LETTER ============ -->
+  <section class="screen" id="screen-5" data-index="5">
+    <div class="letter-outer">
+
+      <span class="eyebrow eyebrow--center">
+        <img src="assets/heart1.png" class="eyebrow-heart-img" alt="">
+        a birthday letter
+      </span>
+
+      <div class="card card--letter">
+        <img src="assets/daisy.png" class="petal petal--tl" alt="" aria-hidden="true">
+        <img src="assets/cherry-blossom.png" class="petal petal--tr" alt="" aria-hidden="true">
+        <img src="assets/dahlia.png" class="petal petal--br" alt="" aria-hidden="true">
+        <img src="assets/mexican-aster.png" class="petal petal--bl" alt="" aria-hidden="true">
+
+        <div class="mascot-ring mascot-ring--small">
+          <div class="mascot-circle">
+            <img src="assets/kawai.gif" alt="" class="mascot-gif" id="mascot-wave-letter">
+          </div>
+        </div>
+
+        <p class="letter-kicker"><span class="spark">&#10022;</span> a letter, just for you <span class="spark">&#10022;</span></p>
+
+        <h2 class="letter-salutation">Dearest baby dino,</h2>
+
+        <div class="dash-divider" aria-hidden="true">
+          <span class="dash-divider-line"></span>
+          <img src="assets/heart1.png" class="divider-heart" alt="">
+          <span class="dash-divider-line"></span>
+        </div>
+
+        <div class="letter-body">
+          <p>there&rsquo;s no card big enough for everything i&rsquo;d like to say, so i made you a little garden, with our pictures and a few of my favourite wishes for the year ahead.</p>
+          <p>thank you for coming to the earth its been better since then, i wish you get everything you want (i hope i'll be the first in this list😁), i wish all your difficulties become as easy as easily you get mad on me.</p>
+          <p>i hope today you feel celebrated. i hope you eat something delicious that you didn&rsquo;t have to make, and someone tells you you&rsquo;re loved (you are). I'm with you always till my last breath, &mdash; cheer you up during any downfall and will celebrate the loudest on your littlest achievements. At the end, you will never get any less efforts, feelings and emotions for you by me and I hope you like this little birthday wish.</p>
+        </div>
+
+        <div class="sign-off">
+          <span class="sign-off-heart">&#9825;</span>
+          <div class="sign-off-line" aria-hidden="true"></div>
+        </div>
+
+        <p class="sign-off-text">with all my love,</p>
+        <p class="sign-off-name">&mdash; Kamail Hassan</p>
+      </div>
+
+      <button class="btn btn--ghost" id="restart-btn">
+        <svg class="restart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>start again</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
